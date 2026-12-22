@@ -23,8 +23,6 @@ void main() {
       );
 
       final homeData = HomeData(
-        totalOwedToMeCents: 0,
-        totalIOweCents: 0,
         groups: [
           GroupSummary(
             group: group,
@@ -84,8 +82,6 @@ void main() {
     );
 
     final homeData = HomeData(
-      totalOwedToMeCents: 1500,
-      totalIOweCents: 0,
       groups: [
         GroupSummary(
           group: group,

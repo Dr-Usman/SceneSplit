@@ -134,15 +134,16 @@ class _BalanceSummaryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final locale = Localizations.localeOf(context).toString();
+    String fmt(Map<String, int> byCurrency) => byCurrency.isEmpty
+        ? formatCents(0, currencyCode, locale: locale)
+        : byCurrency.entries
+              .map((e) => formatCents(e.value, e.key, locale: locale))
+              .join('\n');
     return SummarySplitCard(
       owedLabel: l10n.homeYouWillGet,
-      owedAmount: formatCents(
-        data.totalOwedToMeCents,
-        currencyCode,
-        locale: locale,
-      ),
+      owedAmount: fmt(data.owedToMeByCurrency),
       oweLabel: l10n.homeYouWillGive,
-      oweAmount: formatCents(data.totalIOweCents, currencyCode, locale: locale),
+      oweAmount: fmt(data.iOweByCurrency),
       onOwedTap: _showOwedBreakdown,
       onOweTap: _showOweBreakdown,
     );

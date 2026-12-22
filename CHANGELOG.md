@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Home "You will get" / "You will give" totals no longer add amounts from different currencies into one figure; each currency is now shown on its own line.
+
 ### Added
 
 - Single expense share & settlement telemetry: Expense Detail screen now features an AppBar Share icon to export an individual expense as either a branded PNG receipt card (`SingleExpenseShareCard`) or clean structured text, with dedicated `expense_shared` Mixpanel telemetry (capturing expense ID, scene, format, split type, payer count, and debt count), plus `expense_detail` source tracking when settling debts directly from the expense.

@@ -111,9 +111,13 @@ class _SummaryHalf extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     child: Text(
                       amount,
-                      maxLines: 1,
-                      style: Theme.of(context).textTheme.headlineSmall
-                          ?.copyWith(
+                      // Shrink as currencies stack: 1 line headline, 2 title, 3+ small title.
+                      style:
+                          switch ('\n'.allMatches(amount).length) {
+                            0 => Theme.of(context).textTheme.headlineSmall,
+                            1 => Theme.of(context).textTheme.titleMedium,
+                            _ => Theme.of(context).textTheme.titleSmall,
+                          }?.copyWith(
                             color: Colors.white,
                             fontWeight: FontWeight.w700,
                             letterSpacing: -0.5,

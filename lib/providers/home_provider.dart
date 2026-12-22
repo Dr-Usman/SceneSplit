@@ -25,15 +25,28 @@ class GroupSummary {
 }
 
 class HomeData {
-  final int totalOwedToMeCents;
-  final int totalIOweCents;
   final List<GroupSummary> groups;
 
-  const HomeData({
-    required this.totalOwedToMeCents,
-    required this.totalIOweCents,
-    required this.groups,
-  });
+  const HomeData({required this.groups});
+
+  /// Totals per currency; amounts in different currencies are never summed.
+  Map<String, int> get owedToMeByCurrency => _totals(positive: true);
+  Map<String, int> get iOweByCurrency => _totals(positive: false);
+
+  Map<String, int> _totals({required bool positive}) {
+    final totals = <String, int>{};
+    for (final g in groups) {
+      final net = positive ? g.myNetCents : -g.myNetCents;
+      if (net > 0) {
+        totals.update(
+          g.group.currencyCode,
+          (v) => v + net,
+          ifAbsent: () => net,
+        );
+      }
+    }
+    return totals;
+  }
 }
 
 final homeDataProvider = Provider<AsyncValue<HomeData>>((ref) {
@@ -71,8 +84,6 @@ final homeDataProvider = Provider<AsyncValue<HomeData>>((ref) {
     splitsByExpense.putIfAbsent(s.expenseId, () => []).add(s);
   }
 
-  var totalOwed = 0;
-  var totalOwe = 0;
   final summaries = <GroupSummary>[];
 
   for (final group in groups.value!) {
@@ -96,8 +107,6 @@ final homeDataProvider = Provider<AsyncValue<HomeData>>((ref) {
     );
 
     final myNet = me == null ? 0 : (net[me.id] ?? 0);
-    if (myNet > 0) totalOwed += myNet;
-    if (myNet < 0) totalOwe += -myNet;
 
     var lastActivity = group.createdAt;
     for (final e in groupExpenses) {
@@ -129,11 +138,5 @@ final homeDataProvider = Provider<AsyncValue<HomeData>>((ref) {
 
   summaries.sort((a, b) => b.lastActivityAt.compareTo(a.lastActivityAt));
 
-  return AsyncValue.data(
-    HomeData(
-      totalOwedToMeCents: totalOwed,
-      totalIOweCents: totalOwe,
-      groups: summaries,
-    ),
-  );
+  return AsyncValue.data(HomeData(groups: summaries));
 });
