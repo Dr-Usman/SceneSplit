@@ -2,7 +2,7 @@
 
 ## Dependency Versions
 
-**SDK:** Dart `^3.12.2` (Flutter 3.44.5 stable)
+**SDK:** Dart `^3.12.2` (Flutter 3.50.1 stable; also the default in `.github/actions/setup-flutter`; `google_fonts ^9` needs 3.47+)
 
 ### Direct dependencies
 
@@ -33,18 +33,13 @@
 | Package | Constraint | Notes |
 |---------|------------|-------|
 | flutter_lints | ^6.0.0 | |
-| drift_dev | ^2.34.0 | **Pin at 2.34.0** — see conflict below |
+| drift_dev | ^2.34.0 | Resolves to 2.36.0 |
 | build_runner | ^2.15.1 | |
 | riverpod_generator | ^4.0.4 | Listed for future codegen; not used in `lib/` yet |
 
 ### Upgrade constraints
 
-**Do not bump `drift_dev` to `^2.34.2+1` while `riverpod_generator ^4.0.4` is present.**
-
-- `riverpod_generator 4.0.4` requires `analyzer ^12.0.0`
-- `drift_dev >=2.34.1+1` requires `analyzer ^13.0.0`
-
-Pub resolves `drift_dev` at `2.34.0` today. Revisit when `riverpod_generator` supports `analyzer ^13`, or remove `riverpod_generator` if codegen is not needed.
+`drift_dev` 2.36.0 and `riverpod_generator` 4.0.10 resolve together today (the old analyzer clash is gone). If pub reports an `analyzer` conflict again, re-check them before bumping either.
 
 When upgrading other packages: run `flutter pub outdated`, bump constraints in `pubspec.yaml`, then `flutter pub get` and `dart run build_runner build`.
 
