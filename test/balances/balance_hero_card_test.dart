@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_split/l10n/app_localizations.dart';
+import 'package:scene_split/core/l10n/l10n_extensions.dart';
 import 'package:scene_split/shared/widgets/balance_hero_card.dart';
 
 void main() {
@@ -10,7 +10,7 @@ void main() {
     bool showDecimals = true,
   }) {
     return MaterialApp(
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       locale: const Locale('en'),
       home: Scaffold(

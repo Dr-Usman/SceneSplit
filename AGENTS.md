@@ -15,7 +15,9 @@
 | path_provider | ^2.1.6 | |
 | uuid | ^4.5.3 | |
 | go_router | ^17.3.0 | Listed but navigation still uses `MaterialApp` |
-| google_fonts | ^8.1.0 | |
+| google_fonts | ^9.0.0 | Needs `material_ui` |
+| material_ui | see pubspec | Replaces deprecated `package:flutter/material.dart` — import this in UI code |
+| cupertino_ui | see pubspec | Replaces deprecated Cupertino exports |
 | flutter_svg | ^2.3.0 | |
 | fl_chart | ^1.2.0 | |
 | intl | ^0.20.2 | Pinned by `flutter_localizations` |
@@ -88,7 +90,7 @@ ARB changes regenerate via `flutter gen-l10n` (also runs automatically on `flutt
 
 ## Localization
 
-- Stack: Flutter **gen-l10n** + ARB in `lib/l10n/` (`l10n.yaml`). Access via `context.l10n` (`lib/core/l10n/l10n_extensions.dart`).
+- Stack: Flutter **gen-l10n** + ARB in `lib/l10n/` (`l10n.yaml`). Access via `context.l10n` (`lib/core/l10n/l10n_extensions.dart`). Use `appLocalizationsDelegates` (same file), not the generated `AppLocalizations.localizationsDelegates`, which still lists deprecated delegates.
 - Supported locales: `en`, `es`, `fr`, `de`, `pt`/`pt_BR`, `hi`, `ar`, `ja`.
 - User preference: `AppSettings.localeCode` (`system` or BCP-47); Profile → Language. `null` MaterialApp locale follows the device.
 - Product analytics: Mixpanel via `AnalyticsService` (typed event methods); identifies the local current user id.

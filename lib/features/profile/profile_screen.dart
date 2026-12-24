@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'widgets/profile_app_section.dart';
 import 'widgets/profile_appearance_section.dart';

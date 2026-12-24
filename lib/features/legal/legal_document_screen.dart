@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+// flutter_markdown_plus still takes the legacy flutter ThemeData; drop once it migrates.
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as legacy;
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 
@@ -29,7 +32,17 @@ class _LegalDocumentScreenState extends State<LegalDocumentScreen> {
     final textTheme = theme.textTheme;
     final colorScheme = theme.colorScheme;
 
-    return MarkdownStyleSheet.fromTheme(theme).copyWith(
+    return MarkdownStyleSheet.fromTheme(
+      legacy.ThemeData(
+        textTheme: legacy.TextTheme(
+          bodyMedium: textTheme.bodyMedium,
+          bodyLarge: textTheme.bodyLarge,
+          headlineSmall: textTheme.headlineSmall,
+          titleLarge: textTheme.titleLarge,
+          titleMedium: textTheme.titleMedium,
+        ),
+      ),
+    ).copyWith(
       h1: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
       h2: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
       h3: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),

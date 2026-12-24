@@ -3491,8 +3491,10 @@ class $$UsersTableTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) =>
-                    (e.readTable(table), $$UsersTableReferences(db, table, e)),
+                (e) => (
+                  e.readTable<$UsersTable, User>(table),
+                  $$UsersTableReferences(db, table, e),
+                ),
               )
               .toList(),
           prefetchHooksCallback:
@@ -3512,10 +3514,11 @@ class $$UsersTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (groupMembersRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           User,
                           $UsersTable,
-                          GroupMember
+                          GroupMember,
+                          $GroupMembersTable
                         >(
                           currentTable: table,
                           referencedTable: $$UsersTableReferences
@@ -3526,17 +3529,16 @@ class $$UsersTableTableManager
                                 table,
                                 p0,
                               ).groupMembersRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.userId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'user_id',
                           typedResults: items,
                         ),
                       if (expensePayersRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           User,
                           $UsersTable,
-                          ExpensePayer
+                          ExpensePayer,
+                          $ExpensePayersTable
                         >(
                           currentTable: table,
                           referencedTable: $$UsersTableReferences
@@ -3547,17 +3549,16 @@ class $$UsersTableTableManager
                                 table,
                                 p0,
                               ).expensePayersRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.userId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'user_id',
                           typedResults: items,
                         ),
                       if (expenseSplitsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           User,
                           $UsersTable,
-                          ExpenseSplit
+                          ExpenseSplit,
+                          $ExpenseSplitsTable
                         >(
                           currentTable: table,
                           referencedTable: $$UsersTableReferences
@@ -3568,10 +3569,8 @@ class $$UsersTableTableManager
                                 table,
                                 p0,
                               ).expenseSplitsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.userId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'user_id',
                           typedResults: items,
                         ),
                     ];
@@ -3755,7 +3754,16 @@ class $$AppSettingsTableTableManager
                 localeCode: localeCode,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$AppSettingsTable, AppSetting>(table),
+                  BaseReferences<_$AppDatabase, $AppSettingsTable, AppSetting>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -4190,8 +4198,10 @@ class $$GroupsTableTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) =>
-                    (e.readTable(table), $$GroupsTableReferences(db, table, e)),
+                (e) => (
+                  e.readTable<$GroupsTable, Group>(table),
+                  $$GroupsTableReferences(db, table, e),
+                ),
               )
               .toList(),
           prefetchHooksCallback:
@@ -4211,10 +4221,11 @@ class $$GroupsTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (groupMembersRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Group,
                           $GroupsTable,
-                          GroupMember
+                          GroupMember,
+                          $GroupMembersTable
                         >(
                           currentTable: table,
                           referencedTable: $$GroupsTableReferences
@@ -4225,14 +4236,17 @@ class $$GroupsTableTableManager
                                 table,
                                 p0,
                               ).groupMembersRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.groupId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'group_id',
                           typedResults: items,
                         ),
                       if (expensesRefs)
-                        await $_getPrefetchedData<Group, $GroupsTable, Expense>(
+                        await $_getPrefetchedDataByColumns<
+                          Group,
+                          $GroupsTable,
+                          Expense,
+                          $ExpensesTable
+                        >(
                           currentTable: table,
                           referencedTable: $$GroupsTableReferences
                               ._expensesRefsTable(db),
@@ -4242,17 +4256,16 @@ class $$GroupsTableTableManager
                                 table,
                                 p0,
                               ).expensesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.groupId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'group_id',
                           typedResults: items,
                         ),
                       if (settlementsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Group,
                           $GroupsTable,
-                          Settlement
+                          Settlement,
+                          $SettlementsTable
                         >(
                           currentTable: table,
                           referencedTable: $$GroupsTableReferences
@@ -4263,10 +4276,8 @@ class $$GroupsTableTableManager
                                 table,
                                 p0,
                               ).settlementsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.groupId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'group_id',
                           typedResults: items,
                         ),
                     ];
@@ -4602,7 +4613,7 @@ class $$GroupMembersTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$GroupMembersTable, GroupMember>(table),
                   $$GroupMembersTableReferences(db, table, e),
                 ),
               )
@@ -5131,7 +5142,7 @@ class $$ExpensesTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$ExpensesTable, Expense>(table),
                   $$ExpensesTableReferences(db, table, e),
                 ),
               )
@@ -5183,10 +5194,11 @@ class $$ExpensesTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (expensePayersRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Expense,
                           $ExpensesTable,
-                          ExpensePayer
+                          ExpensePayer,
+                          $ExpensePayersTable
                         >(
                           currentTable: table,
                           referencedTable: $$ExpensesTableReferences
@@ -5197,17 +5209,16 @@ class $$ExpensesTableTableManager
                                 table,
                                 p0,
                               ).expensePayersRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.expenseId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'expense_id',
                           typedResults: items,
                         ),
                       if (expenseSplitsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Expense,
                           $ExpensesTable,
-                          ExpenseSplit
+                          ExpenseSplit,
+                          $ExpenseSplitsTable
                         >(
                           currentTable: table,
                           referencedTable: $$ExpensesTableReferences
@@ -5218,10 +5229,8 @@ class $$ExpensesTableTableManager
                                 table,
                                 p0,
                               ).expenseSplitsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.expenseId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'expense_id',
                           typedResults: items,
                         ),
                     ];
@@ -5563,7 +5572,7 @@ class $$ExpensePayersTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$ExpensePayersTable, ExpensePayer>(table),
                   $$ExpensePayersTableReferences(db, table, e),
                 ),
               )
@@ -5953,7 +5962,7 @@ class $$ExpenseSplitsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$ExpenseSplitsTable, ExpenseSplit>(table),
                   $$ExpenseSplitsTableReferences(db, table, e),
                 ),
               )
@@ -6488,7 +6497,7 @@ class $$SettlementsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$SettlementsTable, Settlement>(table),
                   $$SettlementsTableReferences(db, table, e),
                 ),
               )

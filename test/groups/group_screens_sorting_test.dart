@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scene_split/database/app_database.dart';
 import 'package:scene_split/features/groups/create_group_screen.dart';
 import 'package:scene_split/features/groups/edit_group_screen.dart';
-import 'package:scene_split/l10n/app_localizations.dart';
+import 'package:scene_split/core/l10n/l10n_extensions.dart';
 import 'package:scene_split/providers/data_providers.dart';
 import 'package:scene_split/providers/database_provider.dart';
 import 'package:scene_split/providers/group_detail_provider.dart';
@@ -61,7 +61,7 @@ void main() {
             ),
           ],
           child: const MaterialApp(
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             locale: Locale('en'),
             home: CreateGroupScreen(),
@@ -146,7 +146,7 @@ void main() {
             ).overrideWithValue(AsyncValue.data(detailData)),
           ],
           child: const MaterialApp(
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             locale: Locale('en'),
             home: EditGroupScreen(groupId: 'g1'),

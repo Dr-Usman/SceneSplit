@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scene_split/database/app_database.dart';
 import 'package:scene_split/features/home/home_screen.dart';
-import 'package:scene_split/l10n/app_localizations.dart';
+import 'package:scene_split/core/l10n/l10n_extensions.dart';
 import 'package:scene_split/providers/database_provider.dart';
 import 'package:scene_split/providers/home_provider.dart';
 import 'package:scene_split/shared/widgets/app_card.dart';
@@ -42,7 +42,7 @@ void main() {
             ),
           ],
           child: const MaterialApp(
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             locale: Locale('en'),
             home: HomeScreen(),
@@ -99,7 +99,7 @@ void main() {
           currencyCodeProvider.overrideWithValue(const AsyncValue.data('USD')),
         ],
         child: const MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           locale: Locale('en'),
           home: HomeScreen(),

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Migrated UI imports from the deprecated `package:flutter/material.dart` to `material_ui` / `cupertino_ui`; bumped `google_fonts` to ^9.0.0.
+
 ### Fixed
 
 - Home "You will get" / "You will give" totals no longer add amounts from different currencies into one figure; each currency is now shown on its own line.
