@@ -7,13 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
-
-- Migrated UI imports from the deprecated `package:flutter/material.dart` to `material_ui` / `cupertino_ui`; bumped `google_fonts` to ^9.0.0.
-
-### Fixed
-
-- Home "You will get" / "You will give" totals no longer add amounts from different currencies into one figure; each currency is now shown on its own line.
+## [1.15.0] - 2026-12-29
 
 ### Added
 
@@ -24,8 +18,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Migrated UI imports from the deprecated `package:flutter/material.dart` to `material_ui` / `cupertino_ui`; bumped `google_fonts` to ^9.0.0.
 - Expense detail split breakdown clarity: Replaced the ambiguous `also paid` subtitle on split shares with exact per-person net impact indicators (`gets back X` in positive green, `owes X` in negative red, or `settled`).
 - Expense list pagination clarity: Group detail now shows a "Showing X of Y" caption above the list so the visible and total counts are explicit, and the expand button is labelled plainly "Show more" instead of a decrementing remaining count. The same fix applies to the settlements list and the scene report lists.
+
+### Fixed
+
+- Home "You will get" / "You will give" totals no longer add amounts from different currencies into one figure; each currency is now shown on its own line.
 
 ## [1.14.0] - 2026-09-29
 

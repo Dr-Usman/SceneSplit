@@ -98,12 +98,14 @@ Try the web demo: https://dr-usman.github.io/SceneSplit/
 
 Split trips, dinners, and rent by scene. See who owes whom across all balances, settle up fast, and keep everything offline. No account needed.
 
-## What's New (v1.14.0)
+## What's New (v1.15.0)
 
-- Branded share cards: Expense receipts and Scene Reports now feature the SceneSplit logo watermark matching balance cards
-- Comprehensive app telemetry: privacy-friendly product analytics to help improve app reliability and user workflows
-- Telemetry precision: explicit currency tracking and decimal accuracy across scene and expense events
+- Multi-currency home totals: "You will get" and "You will give" now show each currency separately instead of adding them together
+- Per-expense breakdown: see who owes whom for a single expense and tap to settle
+- Share a single expense as a branded receipt image or clean text
+- Clearer expense lists: "Showing X of Y" and a simple "Show more" button
 - Performance and stability improvements
+
 ---
 
 ## Pre-submit checklist
